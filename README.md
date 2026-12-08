@@ -17,6 +17,7 @@ Así entiendes **qué** se hace y **para qué**, mientras vas aplicando los camb
 | --- | --- |
 | Idioma | Siempre español |
 | Ritmo | Híbrido: overview corto → un paso a la vez |
+| Docs del proyecto | Lee `docs/`, `AGENTS.md`, etc. antes de plantear la guía y ancla el «por qué» a esas convenciones |
 | Código | Cada bloque indica `archivo` + rango de líneas |
 | Cambios en el repo | Por defecto **no** edita archivos; solo guía |
 | Implementación automática | Solo si lo pides («aplícalo», «hazlo tú», etc.) |

@@ -22,9 +22,31 @@ Recoger de (en este orden de prioridad según lo que exista):
 - Issue / ticket / PR indicado (URL, número, título)
 - Mensaje actual del usuario
 - Historial del chat relevante
+- **Documentación del repo** — ver sección «Docs del proyecto»
 - Código y convenciones del repo (explorar solo lo necesario)
 
 Si falta el objetivo o el alcance es ambiguo, preguntar antes de armar el plan. No inventar requisitos.
+
+### Docs del proyecto (obligatorio si existen)
+
+Antes de armar el overview o el primer paso detallado, **buscar y leer** la documentación del proyecto que aplique al trabajo. No inventar convenciones si ya están documentadas.
+
+Buscar, en este orden práctico (solo lo que exista y sea relevante):
+
+1. Raíz: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `README.md` (secciones de arquitectura/convenciones)
+2. Carpeta `docs/` (y equivalentes: `documentation/`, `.cursor/rules/`, `adr/`):
+   - estándares de código (`coding-standards`, style guides)
+   - dominio / glosario (`domain`, `CONTEXT`)
+   - testing, agentes, contributing, ADRs
+3. Docs enlazadas desde lo anterior (no asumir rutas fijas de un solo stack)
+
+**Cómo usarlas en la guía:**
+
+- Anclar el plan y el **«Por qué así»** a esas reglas cuando existan
+- Si `docs/` contradice un hábito genérico del agente, **gana el repo**
+- Citar la fuente en breve (ruta del doc + sección), p. ej. «según `docs/coding-standards.md` §2…»
+- Si no hay `docs/` ni guías equivalentes, decirlo en una línea y seguir con el código existente como referencia
+- No volcar docs enteras: extraer solo lo que afecta a este cambio
 
 ### 2. Qué hay que hacer
 
@@ -89,8 +111,8 @@ Si las líneas exactas aún no se conocen (archivo no leído o muy cambiante), l
 
 - Explicar **qué hace** cada bloque relevante y **para qué** está en este paso.
 - No volcar el archivo entero si basta un fragmento; si el fragmento depende de imports/tipos vecinos, mencionarlos.
-- Seguir estilo y patrones del repo; no introducir abstracciones o deps nuevas sin justificarlas en el paso.
-- Idioma de toda la guía: **español**. Identificadores de código: como en el proyecto.
+- Seguir estilo y patrones del repo **y de `docs/`** cuando existan; no introducir abstracciones o deps nuevas sin justificarlas en el paso.
+- Idioma de toda la guía: **español**. Identificadores de código: como en el proyecto (y como indiquen los docs de idioma/naming).
 
 ## Implementar en el repo
 
@@ -120,3 +142,5 @@ Si indica un issue (GitHub/Linear/Notion/etc.):
 - No mezclar muchos pasos en un solo mensaje (salvo overview o petición explícita)
 - No cambiar de idioma al inglés en la guía
 - No asumir detalles del issue no leídos
+- No plantear la solución ignorando `docs/` (u otras guías del repo) cuando existan y apliquen
+- No contradecir estándares documentados del proyecto por conveniencia o “best practices” genéricas
